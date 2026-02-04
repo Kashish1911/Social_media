@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="post">
+    {% csrf_token %}
+    <textarea name="content" placeholder="What's on your mind?" required></textarea>
+    <br>
+    <button type="submit">Post</button>
+</form>
+
+<hr>
+
+{% for post in posts %}
+<div class="card">
+
+    <b>
+        <a href="/profile/{{ post.author.username }}">
+            {{ post.author.username }}
+        </a>
+    </b>
+
+    <p>{{ post.content }}</p>
+
+    <a href="/like/{{ post.id }}/">
+        ❤️ {{ post.likes.count }}
+    </a>
+
+    <!-- COMMENTS LIST -->
+    <div style="margin-top:10px;">
+        {% for comment in post.comments.all %}
+            <p style="font-size:14px;">
+                <b>{{ comment.user.username }}</b>:
+                {{ comment.text }}
+            </p>
+        {% empty %}
+            <p style="font-size:13px;color:gray;">No comments yet</p>
+        {% endfor %}
+    </div>
+
+    <!-- ADD COMMENT -->
+    <form method="post" action="/comment/{{ post.id }}/">
+        {% csrf_token %}
+        <input type="text"
+               name="comment"
+               placeholder="Write a comment..."
+               required>
+        <button type="submit">Comment</button>
+    </form>
+
+</div>
+{% endfor %}
+
+{% endblock %}

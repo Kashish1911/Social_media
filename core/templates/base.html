@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Social</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<nav style="background:#222;padding:10px;">
+    <a href="/" style="color:white;margin-right:15px;">Home</a>
+
+    {% if user.is_authenticated %}
+        <form method="post" action="/accounts/logout/" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit"
+                style="background:none;border:none;color:white;cursor:pointer;">
+                Logout
+            </button>
+        </form>
+    {% else %}
+        <a href="/accounts/login/" style="color:white;">Login</a>
+    {% endif %}
+</nav>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>
